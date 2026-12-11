@@ -16,17 +16,25 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    private String firstName;
+
+    private String lastName;
+
     @Column(nullable = false)
     private String role;
 
-    public User(String username, String password, String role){
+    //Parameterized constructor
+    public User(String firstName, String lastName, String username, String password, String role){
         this.username =username;
         this.password=password;
         this.role=role;
+        this.firstName = firstName;
+        this.lastName= lastName;
     }
 
+    //No parameterized constructor JPA needs it - helps create an object without passing any values, assign default values-String: null, int: 0
+    //we need no args constructor , so  Hibernate can create empty User object - and then load the values  retrieved from MYSql into object field's
     public User() {
-
     }
 
     public Long getId() {
@@ -59,5 +67,21 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getFirstName() { // Retrieves the firstName
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) { // updates the firstName
+        this.firstName = firstName; // assign the method parameter to object's instance variable
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 }

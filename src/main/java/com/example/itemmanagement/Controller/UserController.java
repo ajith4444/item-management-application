@@ -1,12 +1,9 @@
 package com.example.itemmanagement.Controller;
 
-import com.example.itemmanagement.DTO.AuthResponseDTO;
-import com.example.itemmanagement.DTO.LoginRequestDTO;
-import com.example.itemmanagement.DTO.RefreshTokenRequestDTO;
-import com.example.itemmanagement.DTO.RefreshTokenResponseDTO;
-import com.example.itemmanagement.Entity.User;
+import com.example.itemmanagement.DTO.*;
 import com.example.itemmanagement.Service.AuthService;
 import com.example.itemmanagement.Service.UserService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @CrossOrigin(origins = "http://localhost:5173")
@@ -22,12 +19,17 @@ public class UserController {
         this.authService= authService;
     }
 
+    //ResponseEntity is spring class which allows us to control Response body and Http status
+    //ResponseEntity<String> represents the http response , <String> return type must be string format
     @PostMapping("/register")
-    public User registerUser(@RequestBody User user){
-        return userService.registerUser(
-                user.getUsername(),
-                user.getPassword()
-        );
+    public ResponseEntity<String> registerUser(@RequestBody UserRequestDTO user){
+         userService.registerUser(
+                 user.getFirstName(),
+                 user.getLastName(),
+                 user.getUsername(),
+                 user.getPassword()
+                 );
+        return ResponseEntity.ok("User registered successfully");
     }
 
     @PostMapping("/login")
@@ -45,5 +47,4 @@ public class UserController {
     public void logout(@RequestBody RefreshTokenRequestDTO refreshTokenRequestDTO){
          authService.logout(refreshTokenRequestDTO.getRefreshToken());
     }
-
 }

@@ -23,14 +23,14 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("User not found: " + username ));
     }
 
-   public User registerUser(String username, String password){
+   public User registerUser(String firstName, String lastName,String username, String password ){
 
         if (userRepository.findByUsername(username).isPresent()){
             throw new RuntimeException("Username already exists");
         }
 
         String encodedPassword = passwordEncoder.encode(password);
-        User user = new User(username, encodedPassword, "USER");
+        User user = new User( firstName, lastName, username, encodedPassword,"USER");
         return userRepository.save(user);
    }
 }
