@@ -1,5 +1,6 @@
 package com.example.itemmanagement.Service;
 
+import com.example.itemmanagement.Entity.User;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
@@ -19,16 +20,17 @@ public class JwtService {
         this.jwtEncoder = jwtEncoder;
     }
 
-    public String generateToken(String username) {
+    public String generateToken(String username, String role) {
 
-        Instant now = Instant.now();
+        Instant now = Instant.now();  //Instant is a class and now is a method , since now is static method, we don't need to create an object to access the Instant class
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject(username)
+                .claim("role", role)
                 .issuedAt(now)
                 .expiresAt(now.plusSeconds(3600))
                 .build();
-        JwsHeader jwsHeader = JwsHeader.with(MacAlgorithm.HS256).build();
+        JwsHeader jwsHeader = JwsHeader.with(MacAlgorithm.HS256).build(); //JwsHeader is the signing algorithm- HS256
 
         return jwtEncoder.encode(JwtEncoderParameters.from(jwsHeader, claims))
                 .getTokenValue();

@@ -35,7 +35,9 @@ public class AuthService {
         String authenticatedUsername = authentication.getName(); // retrieving the username from the authentication result
         User user = userRepository.findByUsername(authenticatedUsername)
                 .orElseThrow(() -> new RuntimeException("User not found"));// we find the authenticated username from the User entity Object, since RefreshToken service method expects a User object
-        String accessToken = jwtService.generateToken(authenticatedUsername);// generates the token for the authenticated username
+        String accessToken = jwtService.generateToken(
+                authenticatedUsername,
+                user.getRole());// generates the token for the authenticated username
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
         return new AuthResponseDTO(accessToken,refreshToken.getToken());
     }
@@ -43,7 +45,8 @@ public class AuthService {
     public RefreshTokenResponseDTO refreshAccessToken(String token){
         RefreshToken refreshToken = refreshTokenService.validateRefreshToken(token); // obtained the successfully validated RefreshToken entity and stored in a refreshToken variable
         String username = refreshToken.getUser().getUsername();
-        String newAccessToken = jwtService.generateToken(username);
+        String role = refreshToken.getUser().getRole();
+        String newAccessToken = jwtService.generateToken(username, role);
         return new RefreshTokenResponseDTO(newAccessToken);
     }
 
