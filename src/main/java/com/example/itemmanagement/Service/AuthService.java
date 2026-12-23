@@ -39,7 +39,11 @@ public class AuthService {
                 authenticatedUsername,
                 user.getRole());// generates the token for the authenticated username
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
-        return new AuthResponseDTO(accessToken,refreshToken.getToken());
+        return new AuthResponseDTO(accessToken,
+                refreshToken.getToken(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getRole());
     }
 
     public RefreshTokenResponseDTO refreshAccessToken(String token){

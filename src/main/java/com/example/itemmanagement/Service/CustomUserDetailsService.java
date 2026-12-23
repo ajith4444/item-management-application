@@ -8,6 +8,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+//to tell spring security how to retrieve the user from the database, we have created this class and implemented the UserDetailsService interface
+// we created custom class here to implement the database retrieve logic
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -19,6 +21,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public @NonNull UserDetails loadUserByUsername(@NonNull String username){
+        //retrieve the user from the database
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found: " + username));
         return new CustomUserDetails(user); //used new to create a CustomUserDetails object, because spring security expects on obj that implements UserDetails
